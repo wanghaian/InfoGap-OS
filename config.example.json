@@ -1,0 +1,110 @@
+{
+  "keywords": [
+    "gemini",
+    "notebooklm",
+    "cursor",
+    "claude",
+    "chatgpt",
+    "canva",
+    "ai video",
+    "ai image",
+    "automation",
+    "workflow",
+    "student",
+    "research",
+    "pdf"
+  ],
+  "sources": [
+    {
+      "name": "hacker_news_frontpage",
+      "type": "rss",
+      "url": "https://hnrss.org/frontpage",
+      "limit": 40,
+      "enabled": true
+    },
+    {
+      "name": "hacker_news_newest",
+      "type": "rss",
+      "url": "https://hnrss.org/newest",
+      "limit": 40,
+      "enabled": true
+    },
+    {
+      "name": "product_hunt",
+      "type": "rss",
+      "url": "https://www.producthunt.com/feed",
+      "limit": 40,
+      "enabled": true
+    },
+    {
+      "name": "reddit_ai_sideproject",
+      "type": "reddit",
+      "url": "https://www.reddit.com/r/SideProject/search.json?q=AI%20OR%20automation%20OR%20workflow&restrict_sr=1&sort=new&t=week",
+      "limit": 40,
+      "enabled": true
+    },
+    {
+      "name": "reddit_productivity",
+      "type": "reddit",
+      "url": "https://www.reddit.com/r/productivity/search.json?q=AI%20OR%20automation%20OR%20PDF%20OR%20workflow&restrict_sr=1&sort=new&t=week",
+      "limit": 40,
+      "enabled": true
+    },
+    {
+      "name": "google_trends_ai",
+      "type": "rss",
+      "url": "https://trends.google.com/trending/rss?geo=US",
+      "limit": 40,
+      "enabled": true
+    }
+  ],
+  "pipeline": [
+    "collect",
+    "normalize",
+    "scout",
+    "demand_analyst",
+    "marketplace_researcher",
+    "packager",
+    "risk_guard",
+    "ops_builder",
+    "strategy_council",
+    "pricing_strategist",
+    "finance_checker",
+    "fulfillment_engineer",
+    "copywriter",
+    "artifact_builder",
+    "report"
+  ],
+  "ai_agents": {
+    "enabled": false,
+    "fallback_to_deterministic": true
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "name": "gpt-4.1-mini",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "OPENAI_API_KEY",
+    "temperature": 0.2,
+    "timeout_seconds": 60
+  },
+  "agents": {
+    "risk_guard": {
+      "hard_block_threshold": 4
+    }
+  },
+  "outputs": {
+    "run_dir": "runs",
+    "project_dir": "projects",
+    "save_intermediate": true
+  },
+  "marketplaces": ["xianyu", "xiaohongshu"],
+  "risk_rules": [
+    "do_not_resell_accounts",
+    "do_not_bypass_paywalls",
+    "do_not_claim_official_authorization",
+    "do_not_collect_private_credentials",
+    "prefer_templates_tutorials_and_setup_services"
+  ],
+  "output_limit": 8,
+  "project_kit_limit": 3
+}

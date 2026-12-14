@@ -1,0 +1,11 @@
+{
+  "keywords": ["gemini", "notebooklm", "cursor", "claude", "chatgpt", "automation", "workflow", "pdf"],
+  "sources": [
+    {"name": "hacker_news_frontpage", "type": "rss", "url": "https://hnrss.org/frontpage", "limit": 40, "enabled": true},
+    {"name": "product_hunt", "type": "rss", "url": "https://www.producthunt.com/feed", "limit": 40, "enabled": true},
+    {"name": "reddit_productivity", "type": "reddit", "url": "https://www.reddit.com/r/productivity/search.json?q=AI%20OR%20automation%20OR%20PDF%20OR%20workflow&restrict_sr=1&sort=new&t=week", "limit": 40, "enabled": true}
+  ],
+  "outputs": {"run_dir": "runs", "project_dir": "projects", "save_intermediate": true},
+  "output_limit": 8,
+  "project_kit_limit": 3
+}

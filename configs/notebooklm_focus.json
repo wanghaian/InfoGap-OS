@@ -1,0 +1,74 @@
+{
+  "keywords": [
+    "notebooklm",
+    "notebook lm",
+    "gemini",
+    "pdf",
+    "paper",
+    "research",
+    "论文",
+    "文献",
+    "资料整理",
+    "文献综述",
+    "开题报告",
+    "行业报告"
+  ],
+  "sources": [
+    {
+      "name": "product_hunt",
+      "type": "rss",
+      "url": "https://www.producthunt.com/feed",
+      "limit": 30,
+      "enabled": true
+    },
+    {
+      "name": "reddit_productivity_pdf",
+      "type": "reddit",
+      "url": "https://www.reddit.com/r/productivity/search.json?q=NotebookLM%20OR%20PDF%20OR%20research%20OR%20paper&restrict_sr=1&sort=new&t=week",
+      "limit": 40,
+      "enabled": true
+    },
+    {
+      "name": "reddit_students_ai",
+      "type": "reddit",
+      "url": "https://www.reddit.com/r/students/search.json?q=AI%20OR%20PDF%20OR%20research%20OR%20paper&restrict_sr=1&sort=new&t=week",
+      "limit": 40,
+      "enabled": true
+    }
+  ],
+  "pipeline": [
+    "collect",
+    "normalize",
+    "scout",
+    "demand_analyst",
+    "marketplace_researcher",
+    "strategy_council",
+    "packager",
+    "risk_guard",
+    "pricing_strategist",
+    "copywriter",
+    "ops_builder",
+    "artifact_builder",
+    "report"
+  ],
+  "agents": {
+    "risk_guard": {
+      "hard_block_threshold": 4
+    }
+  },
+  "outputs": {
+    "run_dir": "runs",
+    "project_dir": "projects",
+    "save_intermediate": true
+  },
+  "marketplaces": ["xianyu", "xiaohongshu"],
+  "risk_rules": [
+    "do_not_resell_accounts",
+    "do_not_bypass_paywalls",
+    "do_not_claim_official_authorization",
+    "do_not_collect_private_credentials",
+    "prefer_templates_tutorials_and_setup_services"
+  ],
+  "output_limit": 8,
+  "project_kit_limit": 1
+}

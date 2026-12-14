@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InfoGap OS</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='22' font-weight='700' fill='white'%3EIG%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="InfoGap OS navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">IG</div>
+          <div>
+            <p class="eyebrow">Local Intelligence</p>
+            <h1>InfoGap OS</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Dashboard sections">
+          <a href="#overview" class="nav-item active" data-view-link="overview">机会总览</a>
+          <a href="#pipeline" class="nav-item" data-view-link="pipeline">Agent 流水线</a>
+          <a href="#opportunities" class="nav-item" data-view-link="opportunities">机会卡片</a>
+          <a href="#delivery" class="nav-item" data-view-link="delivery">交付动作</a>
+          <a href="#settings" class="nav-item" data-view-link="settings">模型配置</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span id="sidebar-status">读取本地报告中</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section id="overview" class="topbar dashboard-view" data-view="overview">
+          <div class="hero-copy">
+            <p class="eyebrow">InfoGap OS</p>
+            <h2><span>今天最值得</span><span>验证的机会。</span></h2>
+            <p class="hero-lede">从公开信号里筛出可售产品，给出目标用户、价格带、风险边界和 48 小时验证动作。</p>
+            <div class="hero-actions">
+              <button id="scan-now-button" class="primary-cta" type="button" disabled>立即扫描</button>
+              <a class="secondary-cta" href="#settings" data-view-link="settings">配置模型</a>
+              <a class="secondary-cta" href="#opportunities" data-view-link="opportunities">进入机会池</a>
+              <a class="secondary-cta" href="#delivery" data-view-link="delivery">查看验证计划</a>
+            </div>
+            <p id="scan-status-line" class="scan-status-line">后台扫描状态读取中</p>
+            <div id="scan-progress-panel" class="scan-progress-panel" hidden>
+              <div class="scan-progress-head">
+                <span id="scan-progress-phase">idle</span>
+                <strong id="scan-progress-percent">0%</strong>
+              </div>
+              <div class="scan-progress-track" aria-label="扫描进度">
+                <span id="scan-progress-bar" style="width: 0%"></span>
+              </div>
+              <div id="scan-progress-events" class="scan-progress-events"></div>
+            </div>
+          </div>
+          <div class="hero-stage">
+            <article class="hero-opportunity" aria-label="今日最佳机会">
+              <div class="hero-opportunity-head">
+                <span id="hero-verdict" class="pill">--</span>
+                <div class="score-ring hero-score" style="--score: 0">
+                  <span id="hero-score">--</span>
+                </div>
+              </div>
+              <p class="eyebrow">Best Opportunity</p>
+              <h3 id="hero-product">等待报告数据</h3>
+              <p id="hero-target" class="hero-target">--</p>
+              <div class="hero-price-strip">
+                <div><span>Entry</span><strong id="hero-entry">--</strong></div>
+                <div><span>Core</span><strong id="hero-core">--</strong></div>
+                <div><span>Premium</span><strong id="hero-premium">--</strong></div>
+              </div>
+              <p id="hero-validation" class="hero-validation">--</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="control-strip dashboard-view" data-view="opportunities" aria-label="Opportunity controls">
+          <div>
+            <p class="eyebrow">Live Filter</p>
+            <strong>机会池</strong>
+          </div>
+          <div class="toolbar" role="toolbar" aria-label="Opportunity controls">
+            <label class="search-field">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="search-input" type="search" placeholder="搜索产品、关键词、平台" autocomplete="off" />
+            </label>
+            <select id="status-filter" aria-label="按状态筛选">
+              <option value="all">全部状态</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="metric-grid dashboard-view" data-view="overview" aria-label="Run summary">
+          <article class="metric-tile">
+            <span>原始信号</span>
+            <strong id="raw-count">--</strong>
+            <small>公开源抓取</small>
+          </article>
+          <article class="metric-tile">
+            <span>去重信号</span>
+            <strong id="deduped-count">--</strong>
+            <small>规范化后保留</small>
+          </article>
+          <article class="metric-tile">
+            <span>机会数量</span>
+            <strong id="opportunity-count">--</strong>
+            <small>进入商业化评估</small>
+          </article>
+          <article class="metric-tile">
+            <span>风控阻塞</span>
+            <strong id="blocked-count">--</strong>
+            <small>review / block</small>
+          </article>
+          <article class="metric-tile">
+            <span>Agent 模式</span>
+            <strong id="agent-mode">--</strong>
+            <small id="model-name">本地规则</small>
+          </article>
+        </section>
+
+        <section class="dashboard-view" data-view="overview">
+          <div class="panel signal-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Source Health</p>
+                <h3>信号源状态</h3>
+              </div>
+              <span id="run-id" class="pill">--</span>
+            </div>
+            <div id="source-list" class="source-list"></div>
+          </div>
+        </section>
+
+        <section id="pipeline" class="panel pipeline-panel dashboard-view" data-view="pipeline">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" id="pipeline-mode-label">Deterministic Agents</p>
+                <h3>多 Agent 决策链</h3>
+                <p class="section-note" id="pipeline-note">这些角色把一条原始信号逐步拆成可判断的生意机会：先看新不新、痛不痛，再查市场、打包产品、过风控，最后生成价格、文案和交付文件。</p>
+              </div>
+            </div>
+            <div id="agent-pipeline" class="agent-pipeline"></div>
+        </section>
+
+        <section id="opportunities" class="opportunity-section dashboard-view" data-view="opportunities">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Top Opportunities</p>
+              <h3>机会卡片</h3>
+            </div>
+            <div id="result-count" class="result-count">--</div>
+          </div>
+          <div id="opportunity-grid" class="opportunity-grid"></div>
+        </section>
+
+        <section id="delivery" class="delivery-section dashboard-view" data-view="delivery">
+          <div class="panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Validation Runbook</p>
+                <h3>下一步交付动作</h3>
+              </div>
+            </div>
+            <div id="action-board" class="action-board"></div>
+          </div>
+        </section>
+
+        <section id="settings" class="dashboard-view" data-view="settings">
+          <div class="panel settings-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">OpenAI-Compatible API</p>
+                <h3>模型配置</h3>
+                <p class="section-note">配置只保存在当前本地 dashboard 进程内；API key 不会写入 reports、runs 或项目包。</p>
+              </div>
+              <span id="model-config-status" class="pill">未连接</span>
+            </div>
+
+            <form id="model-config-form" class="model-form">
+              <label class="form-row checkbox-row">
+                <input id="model-enabled" type="checkbox" />
+                <span>启用云模型 Agent</span>
+              </label>
+
+              <label class="form-row">
+                <span>Base URL</span>
+                <input id="model-base-url" type="url" placeholder="https://api.openai.com/v1" autocomplete="off" />
+              </label>
+
+              <label class="form-row">
+                <span>模型</span>
+                <input id="model-name-input" list="known-models" placeholder="gpt-4.1-mini" autocomplete="off" />
+                <datalist id="known-models"></datalist>
+              </label>
+
+              <label class="form-row">
+                <span>API Key</span>
+                <input id="model-api-key" type="password" placeholder="只保存在当前 server 进程内" autocomplete="off" />
+              </label>
+
+              <div class="form-grid">
+                <label class="form-row">
+                  <span>Temperature</span>
+                  <input id="model-temperature" type="number" min="0" max="2" step="0.1" />
+                </label>
+                <label class="form-row">
+                  <span>Timeout 秒</span>
+                  <input id="model-timeout" type="number" min="5" max="300" step="1" />
+                </label>
+              </div>
+
+              <label class="form-row">
+                <span>AI 深度分析条数上限（0 = 不限制）</span>
+                <input id="model-max-signals" type="number" min="0" max="500" step="1" />
+              </label>
+
+              <label class="form-row checkbox-row">
+                <input id="model-fallback" type="checkbox" />
+                <span>模型失败时回退本地规则</span>
+              </label>
+
+              <div class="button-row">
+                <button class="primary-cta" type="submit">保存配置</button>
+                <button id="model-test-button" class="secondary-cta" type="button">测试连接</button>
+              </div>
+              <p id="model-config-note" class="scan-status-line">模型配置读取中。</p>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="empty-state-template">
+      <div class="empty-state">
+        <strong>没有匹配的机会</strong>
+        <span>换个关键词或状态筛选试试。</span>
+      </div>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
